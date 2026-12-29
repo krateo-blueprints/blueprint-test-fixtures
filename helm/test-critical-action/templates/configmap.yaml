@@ -1,0 +1,11 @@
+# The chart's only object: the descriptor that carries the contract.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-blueprint-descriptor
+  labels:
+    krateo.io/blueprint-descriptor: "true"
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  blueprintContract.yaml: |
+    {{- toYaml .Values.blueprintContract | nindent 4 }}
