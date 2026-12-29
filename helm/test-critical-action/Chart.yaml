@@ -1,0 +1,12 @@
+apiVersion: v2
+name: test-critical-action
+description: Test chart, declares critical actions.
+type: application
+# Stamped from the release tag.
+version: CHART_VERSION
+home: https://github.com/krateo-blueprints/blueprint-test-fixtures
+keywords:
+  - krateo
+  - test-fixture
+sources:
+  - https://github.com/krateo-blueprints/blueprint-test-fixtures

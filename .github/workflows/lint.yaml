@@ -1,0 +1,53 @@
+name: lint
+
+on:
+  pull_request:
+    paths:
+      - "**"
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pinned-uses:
+    permissions:
+      contents: read
+    uses: krateo-blueprints/charts/.github/workflows/pinned-uses.yaml@b93c2a34f240cbc85e9e3f22e7c8df7d89eba74c # 1.15.2
+
+  chart-defaults:
+    permissions:
+      contents: read
+    uses: krateo-blueprints/charts/.github/workflows/chart-defaults.yaml@b93c2a34f240cbc85e9e3f22e7c8df7d89eba74c # 1.15.2
+    with:
+      working-directory: helm/test-critical-action
+
+  lint-docs:
+    uses: krateo-platformops/.github/.github/workflows/lint-docs.yaml@f4979a8c9bbc823669f53aa2786fcb60988211f7 # 3.10.8
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Helm
+        uses: azure/setup-helm@v5
+
+      - name: helm lint and render
+        run: |
+          set -euo pipefail
+          chart="$(hack/stamp.sh 0.0.0)"
+          helm lint --strict "$chart"
+          helm template t "$chart" > "$RUNNER_TEMP/render.yaml"
+          [ "$(grep -c '^kind:' "$RUNNER_TEMP/render.yaml")" = 1 ] && grep -qx 'kind: ConfigMap' "$RUNNER_TEMP/render.yaml" \
+            || { echo "::error::the chart must render exactly one ConfigMap"; exit 1; }
+
+      - name: critical actions (with planted faults)
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pyyaml
+          python3 -I hack/check_gates.py --self-test helm/test-critical-action/values.yaml

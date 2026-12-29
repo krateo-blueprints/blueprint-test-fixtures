@@ -1,0 +1,41 @@
+# The contract (v2). The actions with a `gate` are what this test chart is for.
+blueprintContract:
+  version: v2
+  blueprint: {name: test-critical-action, displayName: Test critical action}
+  identity: {keycloak: {client: {clientId: test-critical-action}, groupsMapper: {claim: groups}}}
+  roleMapping:
+    - {cmpRole: read-only, nativeRole: reader}
+    - {cmpRole: provision, nativeRole: member}
+  capabilities:
+    - name: view
+      title: View test items
+      aggregateTo: [read-only, operator]
+      rules:
+        - {apiGroups: [composition.krateo.io], resources: [testcriticalactions], verbs: [get, list, watch]}
+    - name: delete-item
+      title: Delete a test item
+      enforcement: acr
+      requiresAcr: "urn:krateo:loa:2"
+      gate:
+        label: Deleting a test item
+        operations:
+          - {group: composition.krateo.io, resource: testcriticalactions, verbs: [delete]}
+      aggregateTo: [tenant-admin]
+      rules:
+        - {apiGroups: [composition.krateo.io], resources: [testcriticalactions], verbs: [delete]}
+    - name: change-item
+      title: Change a test item
+      enforcement: acr
+      requiresAcr: "urn:krateo:loa:2"
+      gate:
+        label: Changing a test item
+        operations:
+          - {group: composition.krateo.io, resource: testcriticalactions, verbs: [update, patch]}
+      aggregateTo: [tenant-admin]
+      rules:
+        - {apiGroups: [composition.krateo.io], resources: [testcriticalactions], verbs: [update, patch]}
+  sso: {type: none}
+  usage: {interval: 5m, metrics: [{name: test.items, unit: "{item}", kind: gauge}]}
+  health: {interval: 1m, source: {type: endpoint, endpoint: "https://test.example.com/health"}}
+  tagging: {mode: native}
+  ticketing: {category: test, routing: {queue: test-support}}
