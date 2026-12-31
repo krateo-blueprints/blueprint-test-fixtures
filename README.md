@@ -4,7 +4,7 @@ Test charts. Not blueprints: nothing here is listed in a catalogue.
 
 ## What is this
 
-`test-critical-action`: test chart, declares critical actions. It renders one ConfigMap that carries its blueprint contract.
+`test-critical-action`: test chart, declares critical actions. It renders one ConfigMap that carries its blueprint contract and a note.
 
 ## Install
 
@@ -14,7 +14,7 @@ helm template test oci://ghcr.io/krateo-blueprints/charts/test-critical-action -
 
 ## Configure
 
-One value, `blueprintContract`, the contract itself: see [configuration](docs/configuration.md).
+One value, `note`, a short text: see [configuration](docs/configuration.md). `blueprintContract` is the contract itself, not a setting.
 
 ## Examples
 

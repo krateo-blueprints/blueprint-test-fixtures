@@ -5,4 +5,4 @@ Test charts, declaring critical actions.
 - README.md: what it is
 - docs/overview.md: the declared actions
 - docs/release.md: release
-- helm/test-critical-action/values.yaml: the contract
+- helm/test-critical-action/values.yaml: the contract, and the one field `note`
