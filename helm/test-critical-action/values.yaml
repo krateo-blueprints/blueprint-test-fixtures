@@ -1,4 +1,7 @@
-# The contract (v2). The actions with a `gate` are what this test chart is for.
+# A free text of one test item, written into its ConfigMap. It is there to be changed.
+note: ""
+
+# The contract (v2). The actions with a `gate` are what this test chart is for. Not a setting: a test item cannot carry this key.
 blueprintContract:
   version: v2
   blueprint: {name: test-critical-action, displayName: Test critical action}

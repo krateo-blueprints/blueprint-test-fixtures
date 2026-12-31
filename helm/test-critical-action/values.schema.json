@@ -4,6 +4,24 @@
   "additionalProperties": false,
   "properties": {
     "global": {"type": "object", "description": "Set by Helm and by the platform at install time."},
-    "blueprintContract": {"type": "object", "description": "The blueprint contract (v2)."}
+    "note": {
+      "type": "string",
+      "title": "Note",
+      "description": "Optional. Letters without accents, digits, spaces and . , : ( ) _ - on one line, at most 120 characters.",
+      "default": "",
+      "maxLength": 120,
+      "pattern": "^[A-Za-z0-9 .,:()_-]*$"
+    },
+    "blueprintContract": {
+      "type": "object",
+      "title": "Blueprint contract (should be hidden)",
+      "description": "The blueprint contract (v2). Part of the chart, not a setting of one test item.",
+      "x-kubernetes-validations": [
+        {
+          "rule": "false",
+          "message": "The blueprint contract is part of the blueprint and cannot be set for one test item. Remove blueprintContract."
+        }
+      ]
+    }
   }
 }
