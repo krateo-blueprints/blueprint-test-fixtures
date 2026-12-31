@@ -1,7 +1,7 @@
 # A free text of one test item, written into its ConfigMap. It is there to be changed.
 note: ""
 
-# The contract (v2). The actions with a `gate` are what this test chart is for. Not a setting: a test item cannot carry this key.
+# The contract (v2). This version declares no critical action (no capability has a `gate`); 0.1.x declares two. Not a setting: a test item cannot carry this key.
 blueprintContract:
   version: v2
   blueprint: {name: test-critical-action, displayName: Test critical action}
@@ -19,10 +19,6 @@ blueprintContract:
       title: Delete a test item
       enforcement: acr
       requiresAcr: "urn:krateo:loa:2"
-      gate:
-        label: Deleting a test item
-        operations:
-          - {group: composition.krateo.io, resource: testcriticalactions, verbs: [delete]}
       aggregateTo: [tenant-admin]
       rules:
         - {apiGroups: [composition.krateo.io], resources: [testcriticalactions], verbs: [delete]}
@@ -30,10 +26,6 @@ blueprintContract:
       title: Change a test item
       enforcement: acr
       requiresAcr: "urn:krateo:loa:2"
-      gate:
-        label: Changing a test item
-        operations:
-          - {group: composition.krateo.io, resource: testcriticalactions, verbs: [update, patch]}
       aggregateTo: [tenant-admin]
       rules:
         - {apiGroups: [composition.krateo.io], resources: [testcriticalactions], verbs: [update, patch]}

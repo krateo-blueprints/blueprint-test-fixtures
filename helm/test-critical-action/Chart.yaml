@@ -1,6 +1,6 @@
 apiVersion: v2
 name: test-critical-action
-description: Test chart, declares critical actions.
+description: Test chart for critical actions.
 type: application
 # Stamped from the release tag.
 version: CHART_VERSION
