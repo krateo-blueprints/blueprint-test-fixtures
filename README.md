@@ -4,7 +4,7 @@ Test charts. Not blueprints: nothing here is listed in a catalogue.
 
 ## What is this
 
-`test-critical-action`: test chart, declares critical actions. It renders one ConfigMap that carries its blueprint contract and a note.
+`test-critical-action`: test chart for critical actions. It renders one ConfigMap that carries its blueprint contract and a note. Versions 0.1.x declare two critical actions; version 0.2.0 declares none.
 
 ## Install
 
